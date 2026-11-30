@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'PhantomAI-GitHub-Ready.zip'
+      - 'PhantomAI-v0.2.0-Updated.zip'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
@@ -20,8 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract project archive
         run: |
-          test -f PhantomAI-GitHub-Ready.zip
-          unzip -q PhantomAI-GitHub-Ready.zip -d project
+          test -f PhantomAI-v0.2.0-Updated.zip
+          unzip -q PhantomAI-v0.2.0-Updated.zip -d project
           PROJECT_DIR="$(find project -maxdepth 3 -type f -name settings.gradle.kts -printf '%h\n' | head -1)"
           if [ -z "$PROJECT_DIR" ]; then
             PROJECT_DIR="$(find project -maxdepth 3 -type f -name settings.gradle -printf '%h\n' | head -1)"
